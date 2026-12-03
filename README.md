@@ -1,2 +1,162 @@
-# SUST-Releases
-SUST (Structural Utility Support Tool) ZWCAD Plugin Releases - Installer &amp; Update Manifest
+# SUST — Structural Utility Support Tool
+
+> **ZWCAD / AutoCAD 공용 구조 설계 실무 자동화 플러그인 모음**
+
+[![Latest Release](https://img.shields.io/github/v/release/HOOHOON/SUST-Releases?label=Latest%20Version&color=1e69c3)](https://github.com/HOOHOON/SUST-Releases/releases/latest)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20(64--bit)-lightgrey)]()
+[![CAD](https://img.shields.io/badge/CAD-ZWCAD%20%7C%20AutoCAD-blue)]()
+
+---
+
+## 1. 개요
+
+**SUST (Structural Utility Support Tool)** 는 구조 설계 및 CAD 도면 작업에서 반복적으로 발생하는 **외부참조(Xref) 대량 관리, 도곽 텍스트·블록 일괄 편집, 고품질 도면 이미지 추출, 3D 면 변환, 폴리선·문자·색상 편집** 작업을 빠르고 안정적으로 자동화하는 통합 플러그인입니다.
+
+### 주요 특징
+- **ZWCAD & AutoCAD 통합 지원:** 하나의 설치 파일(`SUST_x.x.x_Installer.exe`)로 PC에 설치된 ZWCAD와 AutoCAD를 자동 감지하여 동시에 등록합니다. (AutoCAD `TRUSTEDPATHS` 자동 등록 포함)
+- **초경량 지연 로딩(`autoload`):** 도면을 열 때 무거운 리습이나 COM 객체를 즉시 로드하지 않고 명령 실행 시점에만 로드하므로 **캐드 기동 속도 저하 및 ZWCAD 마우스(십자선) 충돌이 발생하지 않습니다.**
+- **드래그 앤 드롭 다중 파일 선택기 (`SUST_FILE_PICKER`):** DWG 파일과 폴더(하위 폴더 포함)를 탐색기에서 끌어다 놓는 방식으로 대량 도면을 빠르게 선택합니다.
+- **자동 업데이트 알림 (`SUST_UPDATER`):** CAD 실행 시 하루 1회 백그라운드로 최신 버전을 조용히 확인하고, 새 버전이 나오면 팝업으로 안내하여 원클릭으로 업데이트할 수 있습니다.
+- **사용기한 제한 없음:** 별도 라이선스 만료 없이 자유롭게 사용할 수 있습니다.
+
+---
+
+## 2. 설치 및 삭제 방법
+
+### 설치 / 업데이트
+1. [**최신 릴리즈 페이지**](https://github.com/HOOHOON/SUST-Releases/releases/latest)에서 `SUST_x.x.x_Installer.exe`를 다운로드합니다.
+2. 실행 중인 **ZWCAD / AutoCAD를 모두 종료**합니다.
+3. 다운로드한 설치 파일을 실행하고 **`1` (설치 또는 업데이트)** 을 입력합니다.
+4. 설치 완료 후 CAD를 다시 실행하면 상단 메뉴에 **`SUST`** 탭이 자동 생성됩니다.
+
+### 삭제
+1. 실행 중인 CAD를 모두 종료한 뒤 설치 파일을 실행하고 **`2` (삭제)** 를 입력합니다.
+2. `%APPDATA%\sust` 폴더, 레지스트리 검색 경로/`TRUSTEDPATHS`, `zwcaddoc.lsp`/`acaddoc.lsp` 등록 구문, 상단 메뉴가 모두 깔끔하게 정리됩니다.
+
+---
+
+## 3. 전체 명령어 요약
+
+| 분류 | 명령어 | 핵심 기능 |
+|---|---|---|
+| **이미지 추출** | `CAD2JPG`, `C2J` | 지정 영역을 현재 CTB(또는 없음) 그대로 고화질 JPG 저장 & 클립보드 자동 복사 |
+| **Xref 관리** | `XREFTM`, `XREF_TEXT_MGR`, `XREF_TEXT_MANAGER` | 다중 DWG의 도곽(Xref) 기준 텍스트를 엑셀(CSV)로 일괄 추출·수정·삭제 |
+| **Xref 관리** | `XREF_REPORT` | 다중 DWG의 Xref 경로·유형(Attach/Overlay)·상태·중복 배치(Overlap) 종합 리포트 |
+| **Xref 관리** | `XREF_PATH_FORCE` | 다중 DWG의 모든 Xref 참조 경로를 지정한 상대/절대 경로로 일괄 강제 변경 |
+| **블록** | `BLOCK_INSERTER`, `BI` | 도곽(Xref) 기준 타겟 포인트에 다중 DWG 외부 블록 일괄 삽입 |
+| **3D 변환** | `R2F`, `REGION_TO_3DFACE` | 직선 경계 REGION을 3DFACE로 변환 (5각형 이상 Ear Clipping 삼각분할) |
+| **폴리선** | `PLB`, `POLYLINEBASE_PLB` | 2D 폴리선 아래에 색상 255 Continuous 두꺼운 배경(마스크) 자동 생성 |
+| **색상** | `RGB` | 객체 및 중첩 블록 색상을 TrueColor(RGB)로 일괄 변환 (ACI 7 흰색 → 검정) |
+| **문자** | `THW` | TEXT / MTEXT의 문자 높이(`H`) 또는 장평(`W`) 일괄 변경 |
+| **시스템** | `SUST_HELP` | 실시간 키워드 검색 지원 도움말 창 실행 (업데이트 확인 버튼 포함) |
+| **시스템** | `SUST_UPDATE` | 최신 버전 즉시 확인 및 원클릭 자동 업데이트 |
+| **시스템** | `SUST_MENU`, `SUST_MAKE_MENU` | 상단 드롭다운 `SUST` 메뉴 수동 생성/복구 |
+
+---
+
+## 4. 기능별 상세 안내
+
+### 1) `CAD2JPG` / `C2J` — 고품질 도면 JPG 추출 & 클립보드 복사
+캐드 내장 JPG 출력의 저화질·안티앨리어싱 부족 문제를 해결하기 위해, 현재 도면의 선가중치와 CTB를 그대로 반영한 고해상도 PDF를 거쳐 픽셀 단위로 정밀 크롭된 JPG를 생성합니다.
+
+- **주요 기능:**
+  - **CTB 그대로 유지:** 도면의 현재 플롯 스타일(CTB)을 자동 적용하며, 플롯 스타일이 **없음(None)** 인 경우 모노크롬으로 강제 변환하지 않고 원본 색상 그대로 출력합니다.
+  - **용지·해상도 실시간 설정 및 기억:** `A3` / `A4` 용지 및 사용자 지정 `DPI`(예: 150, 300, 600)를 입력하며 마지막 설정을 자동 기억합니다.
+  - **회전 좌표계(UCS) & 가로/세로 자동 대응:** UCS가 회전된 도면에서도 정확한 화면 영역(DCS)을 캡처하고, 가로/세로 비율에 따라 용지 방향을 자동 전환합니다.
+  - **지능형 외곽선 크롭:** 선택 영역에 그린 사각형 외곽선의 실제 픽셀 두께를 DPI에 맞춰 자동 감지해 **외곽선만 깔끔하게 제거**합니다. (솔리드 해치 보호, 외곽선이 없는 도면은 0px 유지)
+  - **자동 클립보드 복사 & 설정 복구:** JPG 저장과 동시에 Windows 클립보드에 이미지가 복사되어 보고서·메신저·PPT에 바로 `Ctrl+V`로 붙여넣을 수 있으며, 출력 후 원래 레이아웃 플롯 설정과 `BACKGROUNDPLOT`이 자동 복구됩니다.
+
+---
+
+### 2) `XREFTM` / `XREF_TEXT_MGR` — Xref(도곽) 텍스트 엑셀 일괄 관리
+수십~수백 장의 도면에 배치된 도곽(Xref) 내부의 도면명·도면번호·축척·날짜 등의 문자를 도면을 하나씩 열지 않고 엑셀(CSV)로 한 번에 추출·수정·삭제합니다.
+
+- **작업 흐름:**
+  1. 기준 도곽(Xref) 선택 → 텍스트가 위치한 구역(Zone 1, Zone 2, ...)을 사각형으로 지정하고 샘플 문자에서 스타일·레이어·색상·높이·장평 추출 *(설정은 `%APPDATA%\sust\config\`에 영구 저장)*
+  2. 드래그 앤 드롭 창에서 대상 DWG 파일/폴더 일괄 추가
+  3. CSV 자동 추출 및 엑셀 열기 (회전·축척된 도곽 자동 계산, 빈 칸 `EMPTY_SLOT`, 겹친 문자 `[OVERLAPPED]` 표시)
+  4. 엑셀에서 `NewValue` 수정 또는 `Delete(Y)` 입력 후 저장·종료 → **`Apply Changes`** 클릭 시 ObjectDBX로 백그라운드 일괄 반영
+- **안정성:** 새 텍스트 생성이 성공한 뒤 기존 텍스트를 삭제해 데이터 유실을 방지하며, 회전된 도곽에는 텍스트 회전각까지 정확히 적용됩니다.
+
+---
+
+### 3) `BLOCK_INSERTER` / `BI` — 다중 도면 기준점 블록 일괄 삽입
+여러 도면의 도곽(Xref) 기준 특정 위치(예: 승인 도장, 범례, 심볼, 주기 블록)에 외부 DWG 블록을 일괄 삽입합니다.
+
+- **작업 흐름:**
+  1. 기준 도곽(Xref) 선택 → 상대 삽입 위치(Target Point) 클릭 → 삽입할 외부 DWG 블록 선택
+  2. 드래그 앤 드롭 창에서 대상 DWG 파일/폴더 추가 → CSV 스캔 결과 자동 생성
+  3. 엑셀에서 삽입할 행의 `Insert(Y)` 열에 `Y` 입력 (필요 시 `New_Block_Scale` 개별 조정) 후 저장
+  4. **`Apply Changes`** 클릭 시 각 도곽의 위치·회전각·축척에 맞춰 일괄 삽입 및 저장
+
+---
+
+### 4) `XREF_REPORT` — 다중 도면 Xref 현황 & 중복 배치 종합 리포트
+납품 전 대량 도면의 외부참조 누락·오류·중복 삽입 여부를 한눈에 점검할 수 있는 CSV 리포트를 추출합니다.
+
+- **추출 항목:** `DWG File`, `Xref Name`, `Xref Path`, `Type` (`Attach` / `Overlay` 정확 판별), `Status` (`Found` / `Not Found` / `Unresolved` — 대상 DWG 폴더 기준 상대경로 정확 해석), `Total Instances`, `Overlap Count` (동일 좌표·회전·축척 중복 배치 감지)
+
+---
+
+### 5) `XREF_PATH_FORCE` — 다중 도면 Xref 경로 일괄 강제 변경
+프로젝트 폴더 이동이나 도곽 파일명 변경 시, 여러 도면의 Xref 경로를 지정한 상대/절대 경로(예: `.\Xref\New_Title.dwg`)로 한 번에 교체합니다.
+
+- 드래그 앤 드롭 파일 목록과 새 대상 경로 입력을 단일 창에서 처리하며, 열려 있는 도면과 닫혀 있는 도면(ObjectDBX) 모두 안전하게 저장합니다.
+
+---
+
+### 6) `R2F` / `REGION_TO_3DFACE` — REGION → 3DFACE 일괄 변환
+구조 해석 모델 연동(MIDAS 등)이나 3D 형상 변환 시 직선 경계로 이루어진 `REGION` 객체를 `3DFACE`로 자동 변환합니다.
+
+- **변환 규칙:**
+  - 삼각형 REGION → 삼각 `3DFACE` 1개
+  - 사각형 REGION → 분할 없이 사각 `3DFACE` 1개 유지
+  - 5각형 이상 다각형 REGION → Newell 법선 계산 + 2D 투영 + 일직선 불필요 정점 정리 + **Ear Clipping 삼각분할**
+- **특징:** 원본 REGION과 원본 레이어를 그대로 유지하며, 잠긴 레이어는 안전하게 건너뛰고 단일 `Ctrl+Z`로 되돌릴 수 있습니다.
+- **제한 사항:** 직선 경계 REGION만 지원합니다. (`ARC`, `CIRCLE`, `SPLINE` 경계 및 내부 Hole이 있는 REGION 미지원)
+
+---
+
+### 7) `PLB` / `POLYLINEBASE_PLB` — 폴리선 배경(마스크) 생성
+철근 배근선이나 강조 폴리선이 배경 선과 겹쳐 잘 안 보일 때, 폴리선 아래에 흰색(색상 `255`) Continuous 두꺼운 배경선을 자동으로 깔아 가독성을 높입니다.
+
+- **특징:**
+  - 선폭 배율 입력(원본 폭이 0이면 입력값을 절대 선폭으로 적용, 이전 배율 자동 기억)
+  - `Draworder` 명령 없이 원본·복사본 순서를 활용해 배경이 항상 아래로 가도록 안정적으로 배치
+  - 잠긴 레이어 및 3D 폴리선/메쉬 자동 제외, 단일 `Ctrl+Z` 지원
+
+---
+
+### 8) `RGB` — 객체 및 중첩 블록 TrueColor(RGB) 일괄 변환
+CTB 색상에 영향받지 않고 화면 색상 그대로 출력·표시해야 할 객체나 블록을 TrueColor(RGB)로 일괄 변환합니다.
+
+- **특징:**
+  - `ByLayer` 속성을 자동 추적해 실제 레이어 색상의 RGB로 변환
+  - **ACI 7번(흰색)** 은 출력 시 검정으로 나오도록 True Black `(0, 0, 0)`으로 자동 변환 (이미 TrueColor 흰색 `(255, 255, 255)`으로 지정한 객체는 그대로 보존)
+  - 중첩 블록 내부 객체는 최상위 블록의 TrueColor 색상으로 일괄 통일 (Xref·잠긴 레이어 안전 제외)
+
+---
+
+### 9) `THW` — TEXT / MTEXT 높이(H) 및 장평(W) 일괄 변경
+선택한 여러 문자 객체의 높이(`H`)나 장평(`W`)을 빠르게 통일합니다.
+
+- 마지막에 사용한 옵션(`H`/`W`)과 입력값을 자동 기억해 반복 작업 속도를 높입니다.
+- `0` 이하의 잘못된 입력을 차단하고 잠긴 레이어는 자동 제외하며, 단일 `Ctrl+Z`로 되돌릴 수 있습니다.
+
+---
+
+### 10) `SUST_HELP` / `SUST_UPDATE` / `SUST_MENU` — 시스템 유틸리티
+- **`SUST_HELP`:** 명령어·설명 실시간 검색 창을 엽니다. 공백이나 `&` 기호로 AND 검색(예: `엑셀 & 추출`)을 지원하며, 우측 상단 **[업데이트 확인]** 버튼으로 바로 최신 버전을 확인할 수 있습니다.
+- **`SUST_UPDATE`:** GitHub Releases에서 최신 버전을 즉시 확인하고 새 버전이 있으면 자동 다운로드 및 설치를 진행합니다.
+- **`SUST_MENU` / `SUST_MAKE_MENU`:** 작업공간 초기화 등으로 상단 `SUST` 드롭다운 메뉴가 보이지 않을 때 메뉴를 즉시 복구합니다.
+
+---
+
+## 5. 자주 묻는 질문 (FAQ)
+
+- **Q. 설치했는데 상단 `SUST` 드롭다운 메뉴가 보이지 않습니다.**
+  - CAD 명령창에 `SUST_MENU`를 입력하면 상단 메뉴가 즉시 생성됩니다. (메뉴바가 숨겨져 있다면 `MENUBAR`가 `1`로 자동 켜집니다.)
+- **Q. 인터넷이 안 되는 환경에서도 사용할 수 있나요?**
+  - 네, 모든 CAD 기능은 100% 오프라인으로 동작합니다. 자동 업데이트 확인기(`SUST_UPDATER`)도 오프라인 환경에서는 아무 경고창 없이 0.2초 만에 조용히 종료됩니다.
+- **Q. ZWCAD와 AutoCAD가 둘 다 설치된 PC에서도 쓸 수 있나요?**
+  - 네, 인스톨러가 두 프로그램을 자동으로 감지해 각각 등록하며 서로 충돌하지 않습니다.
