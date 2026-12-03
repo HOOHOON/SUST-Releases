@@ -1,5 +1,5 @@
 {
   "latest_version": "2.1.0",
   "download_url": "https://github.com/HOOHOON/SUST-Releases/releases/download/v2.1.0/SUST_2.1.0_Installer.exe",
-  "notes": "- 사용기한(만료일) 제한 완전 제거\n- GitHub 기반 자동 업데이트 알림(SUST_UPDATER) 및 SUST_UPDATE 명령 추가\n- ZWCAD 마우스(십자선) 사라짐 및 충돌 근본 해결 (autoload 지연 로딩)\n- REGION_TO_3DFACE (R2F) 명령 추가\n- 드래그앤드롭 파일 선택기 적용 및 CAD2JPG CTB 없음/외곽선 크롭 개선"
+  "notes": "- 사용기한(만료일) 제한 완전 제거\n- GitHub 기반 자동 업데이트 알림(SUST_UPDATER) 및 SUST_UPDATE 명령 추가\n- ZWCAD 마우스(십자선) 사라짐 및 충돌 근본 해결 (autoload 지연 로딩)\n- ZWCAD + AutoCAD 통합 자동 설치 지원 (TRUSTEDPATHS 자동 등록)\n- REGION_TO_3DFACE (R2F) 명령 추가\n- 드래그앤드롭 파일 선택기 적용 및 CAD2JPG CTB 없음/외곽선 크롭 개선"
 }
