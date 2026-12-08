@@ -1,5 +1,5 @@
 {
-  "latest_version": "2.1.4",
-  "download_url": "https://github.com/HOOHOON/SUST-Releases/releases/download/v2.1.4/SUST_2.1.4_Installer.exe",
-  "notes": "- [수정] CAD2JPG(C2J) 실행 시 DPI 선택 직후 발생하던 '잘못된 타입 - T' 오류 수정 (ZWCAD COM 불리언 반환값 및 sust:error-p 타입 판별 안전화)\n- [개선] CAD2JPG 페이지설정 없음 / 프린터·플로터 없음(None) 상태에서도 자동 플로터 전환·폴백 및 Window/Fit 스케일 안정화\n- [공통] SUST_COMMON.lsp 오류 판별(sust:error-p) 및 경로 처리(sust:ensure-backslash) 타입 안정성 강화"
+  "latest_version": "2.2.0",
+  "download_url": "https://github.com/HOOHOON/SUST-Releases/releases/download/v2.2.0/SUST_2.2.0_Installer.exe",
+  "notes": "- [기능] CAD2JPG(C2J) 마지막 단계에서 PDF/JPG 파일 저장 여부([Yes/No]) 선택 추가 (마지막 선택 자동 기억)\n- [기능] 파일 저장 안 함(No) 선택 시 도면 폴더에 파일을 생성하지 않고 크롭 이미지를 Windows 클립보드에만 복사\n- [개선] PDF2JPG 클립보드 복사 시 PowerShell STA 모드 및 이미지 핸들 안전 해제 보강"
 }
