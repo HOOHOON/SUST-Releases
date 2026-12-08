@@ -1,5 +1,5 @@
 {
-  "latest_version": "2.2.1",
-  "download_url": "https://github.com/HOOHOON/SUST-Releases/releases/download/v2.2.1/SUST_2.2.1_Installer.exe",
-  "notes": "- [개선] SUST_UPDATER 업데이트 확인 주소를 GitHub Releases 최신 에셋(releases/latest/download/version.json)으로 전환하여 릴리즈 즉시(0초 지연) 반영되도록 개선\n- [호환] 구버전 사용자를 위해 raw.githubusercontent.com/main/version.json 폴백 및 동기화 유지\n- [포함] CAD2JPG(C2J) 마지막 단계 파일 저장 여부([Yes/No]) 선택 및 클립보드 전용 복사 지원"
+  "latest_version": "2.3.0",
+  "download_url": "https://github.com/HOOHOON/SUST-Releases/releases/download/v2.3.0/SUST_2.3.0_Installer.exe",
+  "notes": "- [수정] ZWCAD에서 XREFTM(구역 설정), BLOCK_INSERTER, XREF_PATH_FORCE 실행 시 발생하던 '오류: 잘못된 타입 - T' 수정 (ZWCAD load_dialog 반환값 T 호환 판별 sust:dcl-loaded-p 도입)\n- [개선] 인스톨러를 검은 도스창 없는 GUI 전용(--noconsole)으로 전면 개편 (설치/업데이트/삭제 상태 자동 감지)\n- [개선] 자동 업데이트 시 인스톨러(--update)가 선택 화면 없이 진행 바만 표시 후 원클릭 자동 설치 완료\n- [개선] CAD 실행 중 감지 시 즉시 종료하지 않고 CAD 종료 후 [다시 시도]로 바로 이어서 진행 가능"
 }
