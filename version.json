@@ -1,5 +1,5 @@
 {
-  "latest_version": "2.3.0",
-  "download_url": "https://github.com/HOOHOON/SUST-Releases/releases/download/v2.3.0/SUST_2.3.0_Installer.exe",
-  "notes": "- [수정] ZWCAD에서 XREFTM(구역 설정), BLOCK_INSERTER, XREF_PATH_FORCE 실행 시 발생하던 '오류: 잘못된 타입 - T' 수정 (ZWCAD load_dialog 반환값 T 호환 판별 sust:dcl-loaded-p 도입)\n- [개선] 인스톨러를 검은 도스창 없는 GUI 전용(--noconsole)으로 전면 개편 (설치/업데이트/삭제 상태 자동 감지)\n- [개선] 자동 업데이트 시 인스톨러(--update)가 선택 화면 없이 진행 바만 표시 후 원클릭 자동 설치 완료\n- [개선] CAD 실행 중 감지 시 즉시 종료하지 않고 CAD 종료 후 [다시 시도]로 바로 이어서 진행 가능"
+  "latest_version": "2.4.0",
+  "download_url": "https://github.com/HOOHOON/SUST-Releases/releases/download/v2.4.0/SUST_2.4.0_Installer.exe",
+  "notes": "- [신규] XREFTM 통합 GUI 허브 도입 (좌측 드래그앤드롭 도면 목록 + 우측 도곽/구역 자동 로드·설정·초기화 + 하단 Export/Import 단일 창 지원)\n- [개선] XREFTM을 진짜 Excel(.xlsx) 기반으로 전면 개편: 모든 텍스트 열 서식을 '텍스트(@)'로 고정하여 001/1-2/12:30 날짜·시간·숫자 자동변환 원천 차단\n- [개선] 구역당 입력 열을 Z*_Text 1열로 통합하고 '(비어있음)' 및 '[겹침: 텍스트A / 텍스트B]' 직관적 표기·안내 시트 추가 (겹침 유지/교체/삭제 직관적 지원)\n- [수정] AutoLISP (or ...)의 T 반환 버그 전수 수정 (XREFTM, BLOCK_INSERTER, XREF_REPORT, CAD2JPG, REGION_TO_3DFACE) 및 BLOCK_INSERTER Apply Changes action_tile 수정"
 }
